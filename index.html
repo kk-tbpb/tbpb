@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Квалификационная комиссия «ТБ и ПБ» — новости</title>
+<meta name="description" content="Новости, правила и практические рекомендации по оказанию первой доврачебной помощи в Казахстане.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    --paper: #f7f5f0;
+    --white: #ffffff;
+    --ink: #1d2124;
+    --text: #383d41;
+    --muted: #6b7175;
+    --line: #ddd8cd;
+    --red: #9e2a2b;
+    --max: 1160px;
+    --serif: "PT Serif", Georgia, serif;
+    --sans: "IBM Plex Sans", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); }
+  button { font: inherit; color: inherit; }
+  h1, h2, h3 { margin: 0; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+
+  /* Шапка */
+  .masthead { background: var(--white); border-top: 4px solid var(--red); border-bottom: 1px solid var(--line); }
+  .mast { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-top: 30px; padding-bottom: 24px; }
+  .name { font-family: var(--serif); font-weight: 700; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -.005em; }
+  .sub { margin: 8px 0 0; color: var(--muted); font-size: 16px; }
+  .today { color: var(--muted); font-size: 14px; white-space: nowrap; padding-bottom: 4px; }
+  .today::first-letter { text-transform: uppercase; }
+
+  /* Раскладка */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; padding-top: 36px; padding-bottom: 56px; }
+  .kicker {
+    font: 600 12.5px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--red);
+    margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1px solid var(--ink);
+  }
+
+  .ph { position: relative; overflow: hidden; background: #d9d4c8; }
+  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .date { font-size: 13px; color: var(--muted); }
+
+  /* Главная новость */
+  .top-story { cursor: pointer; padding-bottom: 30px; border-bottom: 1px solid var(--line); }
+  .top-story .ph { aspect-ratio: 16 / 8; }
+  .top-story .date { display: block; margin-top: 18px; }
+  .top-story h2 { font-family: var(--serif); font-size: clamp(27px, 3.1vw, 38px); line-height: 1.2; margin: 6px 0 12px; }
+  .top-story p { margin: 0; font-size: 17.5px; color: var(--text); max-width: 720px; }
+
+  /* Лента */
+  .row { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 26px; padding: 26px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .row .ph { aspect-ratio: 3 / 2; }
+  .row h3 { font-family: var(--serif); font-weight: 700; font-size: 22px; line-height: 1.28; margin: 4px 0 8px; }
+  .row p { margin: 0; color: var(--muted); font-size: 15px; }
+  .top-story:hover h2, .row:hover h3 { color: var(--red); }
+  .top-story:hover img, .row:hover img { transform: scale(1.03); }
+  .empty { padding: 40px 0; color: var(--muted); }
+  .more { padding-top: 30px; }
+  .btn { background: none; border: 1px solid var(--ink); padding: 11px 24px; font-weight: 600; font-size: 14px; cursor: pointer; }
+  .btn:hover { background: var(--ink); color: #fff; }
+
+  /* Боковая колонка */
+  .side { position: sticky; top: 24px; align-self: start; }
+  .box { background: var(--white); border: 1px solid var(--line); padding: 22px 24px 20px; }
+  .tels { list-style: none; margin: 0; padding: 0; }
+  .tels a { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .tels li:last-child a { border-bottom: 0; }
+  .tels b { font-family: var(--serif); font-size: 27px; line-height: 1.1; color: var(--red); }
+  .tels span { font-size: 14px; color: var(--muted); text-align: right; }
+  .tels a:hover span { color: var(--ink); }
+  .note { margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--text); }
+
+  /* Подвал */
+  footer { background: #ebe6dc; border-top: 1px solid var(--line); padding: 32px 0 36px; font-size: 14px; color: var(--text); }
+  .foot-name { font-family: var(--serif); font-weight: 700; font-size: 18px; color: var(--ink); margin-bottom: 14px; }
+  .foot-legal p { margin: 0 0 6px; max-width: 860px; }
+  .foot-legal .small { font-size: 13px; color: var(--muted); }
+
+  /* Статья */
+  dialog {
+    border: 0; border-top: 4px solid var(--red); padding: 0; width: min(780px, calc(100% - 24px));
+    max-height: 90vh; box-shadow: 0 12px 48px rgba(0,0,0,.28); background: var(--white); color: var(--ink);
+  }
+  dialog::backdrop { background: rgba(29,33,36,.6); }
+  .art .ph { aspect-ratio: 16 / 7; }
+  .art-in { padding: 26px 44px 42px; }
+  .art h2 { font-family: var(--serif); font-size: 32px; line-height: 1.2; margin: 6px 0 22px; }
+  .art-pub { font-size: 13px; color: var(--muted); }
+  .art-body { font-size: 17px; color: var(--text); }
+  .art-body p { margin: 0 0 14px; }
+  .art-body h4 { font-size: 17px; font-weight: 600; color: var(--ink); margin: 24px 0 6px; }
+  .art-body ul { margin: 0 0 14px; padding-left: 20px; }
+  .art-body li { margin-bottom: 6px; }
+  .art-body a { color: var(--red); text-underline-offset: 3px; }
+  .art-body .src { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .close {
+    position: sticky; top: 0; float: right; z-index: 2; margin: 10px 10px -46px 0;
+    width: 36px; height: 36px; display: grid; place-items: center;
+    border: 0; background: rgba(255,255,255,.92); color: var(--ink); cursor: pointer;
+  }
+  .close svg { width: 18px; height: 18px; }
+
+  /* О компании */
+  .about { padding-bottom: 72px; }
+  .about p { margin: 0 0 14px; font-size: 17px; color: var(--text); max-width: 760px; }
+  .about h3 { font: 600 15px/1.4 var(--sans); color: var(--ink); margin: 26px 0 10px; }
+  .dirs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 28px; }
+  .dirs li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+
+  .reveal { opacity: 0; transition: opacity .7s ease; }
+  .reveal.in { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transition: none; } .ph img { transition: none; } }
+
+  @media (max-width: 980px) {
+    .layout { grid-template-columns: 1fr; gap: 40px; }
+    .side { position: static; }
+    .dirs { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding-left: 16px; padding-right: 16px; }
+    .mast { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 22px; padding-bottom: 18px; }
+    .today { padding: 0; }
+    .layout { padding-top: 26px; }
+    .row { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; padding: 18px 0; }
+    .row h3 { font-size: 17px; margin: 2px 0 0; }
+    .row p { display: none; }
+    .about { padding-bottom: 52px; }
+    .about p { font-size: 16px; }
+    .dirs { grid-template-columns: 1fr; }
+    .top-story p { font-size: 16px; }
+    .art-in { padding: 20px 20px 28px; }
+    .art h2 { font-size: 25px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap mast">
+    <div>
+      <h1 class="name">Квалификационная комиссия «ТБ и ПБ»</h1>
+      <p class="sub">Новости и правила оказания первой доврачебной помощи в Казахстане</p>
+    </div>
+    <div class="today" id="today"></div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <main>
+    <h2 class="kicker">Последние новости</h2>
+    <div id="feed"></div>
+    <div class="more"><button class="btn" id="moreBtn">Показать ещё</button></div>
+
+  </main>
+
+  <aside class="side">
+    <div class="box">
+      <h2 class="kicker">Экстренные службы</h2>
+      <ul class="tels">
+        <li><a href="tel:112"><b>112</b><span>Единая служба спасения</span></a></li>
+        <li><a href="tel:103"><b>103</b><span>Скорая медицинская помощь</span></a></li>
+        <li><a href="tel:101"><b>101</b><span>Пожарная служба</span></a></li>
+        <li><a href="tel:102"><b>102</b><span>Полиция</span></a></li>
+        <li><a href="tel:104"><b>104</b><span>Аварийная газовая служба</span></a></li>
+      </ul>
+      <p class="note">При вызове назовите адрес, что произошло и в каком состоянии пострадавший.</p>
+    </div>
+  </aside>
+</div>
+
+  <section class="wrap about" id="about">
+    <h2 class="kicker">О компании</h2>
+    <p>ТОО «Квалификационная комиссия „Техника безопасности и пожарная безопасность“» оказывает организациям Республики Казахстан услуги в сфере безопасности и охраны труда, пожарной безопасности, санитарно-эпидемиологического благополучия и антитеррористической защиты.</p>
+    <p>Компания проводит обучение и проверку знаний руководителей, специалистов и работников и по их итогам выдаёт документы установленного образца, а также оказывает услуги, связанные с получением лицензий. Деятельность осуществляется в соответствии с законодательством Республики Казахстан и уставом компании.</p>
+    <h3>Направления работы</h3>
+    <ul class="dirs">
+      <li>Пожарно-технический минимум</li>
+      <li>Безопасность и охрана труда</li>
+      <li>Санитарно-эпидемиологическая защищённость</li>
+      <li>Антитеррористическая защита</li>
+      <li>Первая доврачебная медицинская помощь</li>
+      <li>Обучение членов согласительных комиссий</li>
+      <li>Противодействие коррупции</li>
+      <li>Профилактика буллинга</li>
+    </ul>
+  </section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-name">ТОО «Квалификационная комиссия „Техника безопасности и пожарная безопасность“»</div>
+    <div class="foot-legal">
+      <p>© <span id="year"></span> ТОО «Квалификационная комиссия „ТБ и ПБ“». Все права защищены.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog id="modal">
+  <button class="close" aria-label="Закрыть" onclick="modal.close()"><i data-lucide="x"></i></button>
+  <article class="art" id="art"></article>
+</dialog>
+
+<script>
+// Новости: date — ГГГГ-ММ-ДД, img — ссылка на фото, featured — главная новость
+const IMG = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=75`;
+const NEWS = [
+  {
+    date: "2026-12-09", featured: true,
+    img: IMG("photo-1755549746563-a7c0a391af36"),
+    title: "В Караганде тренеров и судей учат реанимации и работе с дефибриллятором",
+    lead: "В центре настольного тенниса «Сарыарка» установили автоматический наружный дефибриллятор, а персонал отрабатывает сердечно-лёгочную реанимацию на манекенах.",
+    body: `<p>В карагандинском центре настольного тенниса «Сарыарка» установлен автоматический наружный дефибриллятор (АНД). Тренеров и судей обучают сердечно-лёгочной реанимации и работе с аппаратом. Занятия проводят Федерация настольного тенниса Казахстана и инструкторы столичного фонда UMC, сообщил акимат.</p>
+<h4>Почему это важно</h4>
+<p>По словам главного внештатного анестезиолога-реаниматолога Минздрава, остановка сердца может случиться где угодно: на улице, в транспорте, на спортплощадке. В профессиональном спорте риск выше из-за физических и эмоциональных нагрузок. Очевидцы часто теряются, поэтому порядок действий важно знать заранее: понять, что ситуация критическая, вызвать скорую и сразу начать реанимацию.</p>
+<h4>Что отрабатывают на занятиях</h4>
+<ul>
+<li>проверку состояния пострадавшего;</li>
+<li>последовательность действий до приезда скорой;</li>
+<li>силу и частоту компрессий грудной клетки;</li>
+<li>работу с АНД.</li>
+</ul>
+<h4>Как работает АНД</h4>
+<p>Аппарат сам анализирует сердечный ритм и определяет, нужен ли разряд. Голосовые подсказки позволяют пользоваться им без медицинского образования, но алгоритм лучше отработать заранее. Специалисты считают, что такие устройства нужны не только в спорткомплексах, но и в аэропортах, на вокзалах и в торговых центрах.</p>
+<p class="src">Источник: <a href="https://kz.kursiv.media/2026-12-09/lsbs-reanimirovat-sportsmenov-pri-ostanovke-serdcza-uchat-trenerov-i-sudei-v-karagande/" target="_blank" rel="noopener">Kursiv.media</a></p>`
+  },
+  {
+    date: "2026-12-03",
+    img: IMG("photo-1574482620811-1aa16ffe3c82"),
+    title: "Ожог кипятком, огнём или химией: что делать и чего делать нельзя",
+    lead: "Врач напомнил, как правильно помочь пострадавшему и какие «народные» средства только усугубляют травму.",
+    body: `<p>Ожоги бывают термическими, химическими, электрическими и лучевыми, например от долгого пребывания на солнце. Щёлочи продолжают разрушать ткани и после первого контакта, поэтому действовать нужно сразу. Рекомендации дал врач-физиолог Бауржан Касенов.</p>
+<h4>Как помочь</h4>
+<ul>
+<li>Охладить место ожога прохладной водой.</li>
+<li>Снять одежду и украшения, если они не прилипли к коже.</li>
+<li>Если появились пузыри или повреждена кожа, наложить стерильную сухую или неприлипающую повязку.</li>
+<li>При сильной боли можно дать парацетамол или ибупрофен.</li>
+</ul>
+<h4>Чего делать нельзя</h4>
+<ul>
+<li>мазать ожог маслом, сметаной, кефиром, зубной пастой, прикладывать картофель;</li>
+<li>вскрывать пузыри;</li>
+<li>самостоятельно отрывать прилипшую одежду;</li>
+<li>обрабатывать рану спиртом, йодом или зелёнкой.</li>
+</ul>
+<h4>Когда нужен врач</h4>
+<p>Ожоги с пузырями, а также ожоги лица и кистей должен осмотреть врач. При тяжёлых ожогах вызывайте скорую помощь по номеру 103.</p>
+<p class="src">Источник: <a href="https://www.zakon.kz/stati/6540769-kipyatok-ogon-i-khimiya-chto-delat-pri-ozhoge-i-kak-pravilno-pomoch-postradavshemu.html" target="_blank" rel="noopener">Zakon.kz</a></p>`
+  },
+  {
+    date: "2026-11-30",
+    img: IMG("photo-1763661281564-d36f417df90f"),
+    title: "Человек подавился: порядок действий",
+    lead: "Пять ударов между лопатками, затем пять толчков в живот, и так до тех пор, пока дыхательные пути не освободятся.",
+    body: `<p>Врач-физиолог Бауржан Касенов напомнил, как помочь человеку, у которого в дыхательные пути попал посторонний предмет.</p>
+<h4>Если человек кашляет и может говорить</h4>
+<p>Бить по спине не нужно. Попросите его продолжать кашлять и оставайтесь рядом.</p>
+<h4>Если не может говорить, вдохнуть или откашляться</h4>
+<ul>
+<li>Сразу вызовите скорую помощь (103 или 112) и одновременно начинайте помогать.</li>
+<li>Наклоните пострадавшего вперёд и нанесите 5 резких ударов основанием ладони между лопатками.</li>
+<li>Если не помогло, сделайте 5 резких толчков внутрь и вверх в область выше пупка и ниже рёбер (приём Геймлиха).</li>
+<li>Чередуйте 5 ударов и 5 толчков, пока предмет не выйдет.</li>
+<li>Беременным на поздних сроках и людям с выраженным ожирением толчки делают в грудную клетку, а не в живот.</li>
+</ul>
+<h4>Если человек потерял сознание</h4>
+<p>Уложите его на спину на твёрдую поверхность и начните сердечно-лёгочную реанимацию с компрессий грудной клетки. Изо рта можно извлекать только хорошо видимый предмет, вслепую его не нащупывают.</p>
+<h4>Если вы один</h4>
+<p>Сделайте толчки себе сами, наклонившись вперёд и опираясь на спинку стула или край стола.</p>
+<h4>Профилактика</h4>
+<p>В группе риска дети до 5 лет и пожилые люди. Особенно опасны целый виноград, орехи, твёрдые конфеты и монеты. Детей нельзя оставлять без присмотра во время еды.</p>
+<p class="src">Источник: <a href="https://www.zakon.kz/stati/6540506-kak-spasti-cheloveka-kotoryy-podavilsya-pravila-pervoy-pomoshchi.html" target="_blank" rel="noopener">Zakon.kz</a></p>`
+  },
+  {
+    date: "2026-11-28",
+    img: IMG("photo-1743005146139-0c4b45ac8a46"),
+    title: "Травматологи предупредили о риске переломов в гололёд",
+    lead: "Как не упасть, как правильно падать и когда вызывать скорую: советы специалистов Национального центра травматологии.",
+    body: `<p>С похолоданием на юге страны ожидается сильный гололёд, на севере и в центре метели. Травматологи Национального научного центра травматологии и ортопедии имени академика Н. Д. Батпенова напомнили, что обледенение дорог и тротуаров повышает риск ушибов, растяжений, вывихов и переломов. Рекомендации распространил Минздрав.</p>
+<h4>Как снизить риск</h4>
+<ul>
+<li>Носить зимнюю обувь с устойчивой нескользящей подошвой.</li>
+<li>Не торопиться и внимательно смотреть под ноги.</li>
+<li>При сильном гололёде по возможности реже выходить на улицу.</li>
+<li>Особая осторожность нужна детям, пожилым и людям с ограниченной подвижностью.</li>
+</ul>
+<h4>Если теряете равновесие</h4>
+<p>Постарайтесь сгруппироваться и не выставлять вперёд вытянутые руки.</p>
+<h4>Если травма уже есть</h4>
+<p>При сильной боли или подозрении на перелом ограничьте движения и обратитесь за медицинской помощью. При серьёзной травме вызывайте скорую по номеру 103.</p>
+<p class="src">Источник: <a href="https://kz.kursiv.media/2026-11-28/juju-travmatologi-rasskazali-kak-ne-poluchit-perelom-vo-vremya-gololeda/" target="_blank" rel="noopener">Kursiv.media со ссылкой на Минздрав РК</a></p>`
+  },
+  {
+    date: "2026-11-19",
+    img: IMG("photo-1592890288564-76628a30a657"),
+    title: "В области Улытау скорую можно вызвать через Telegram-бот",
+    lead: "Сервис рассчитан прежде всего на людей с нарушениями слуха и речи: вызов без звонка и отслеживание бригады на карте.",
+    body: `<p>Акимат области Улытау запустил Telegram-бот @ulytau103_bot для вызова скорой помощи. Он помогает людям с нарушениями слуха и речи, которым трудно объясниться с диспетчером по телефону.</p>
+<h4>Как пользоваться</h4>
+<ul>
+<li>Запустить бот командой /start и поделиться номером телефона.</li>
+<li>Заполнить личные данные. В разделах «Мои адреса» и «Близкие» можно заранее сохранить адреса и контакты.</li>
+<li>Для вызова нажать «103», указать имя и фамилию того, кому нужна помощь, адрес и описать состояние.</li>
+</ul>
+<h4>Что видно после вызова</h4>
+<p>Статус заявки: на рассмотрении, принята диспетчером, бригада выехала, вызов завершён. После назначения бригады видно её положение на карте и примерное время прибытия. Кнопка «Мое состояние ухудшилось» отправляет диспетчеру дополнительное сообщение, вызов можно отменить.</p>
+<p>Акимат предупреждает: за ложный вызов предусмотрена ответственность по законодательству Казахстана.</p>
+<p class="src">Источник: <a href="https://kz.kursiv.media/2026-11-19/lngr-ulytau-region-telegram-ambulance-bot/" target="_blank" rel="noopener">Kursiv.media со ссылкой на акимат области Улытау</a></p>`
+  },
+  {
+    date: "2026-11-16",
+    img: IMG("photo-1648332202349-a1ca4f99ee0c"),
+    title: "Угарный газ от печи: признаки отравления и первая помощь",
+    lead: "Газ не имеет ни цвета, ни запаха. При отравлении главное — свежий воздух и вызов скорой.",
+    body: `<p>С началом отопительного сезона местные органы напоминают об опасности печного отопления. Памятку опубликовал акимат района Аққулы Павлодарской области.</p>
+<h4>Откуда берётся угарный газ</h4>
+<p>Он образуется при неполном сгорании топлива. Причины: забитый сажей или треснувший дымоход, рано закрытая заслонка, плохая вентиляция. Заслонку закрывают только после того, как угли полностью прогорели и не видно синего пламени. Перед растопкой проверяют тягу и проветривают помещение. Обнаружить газ помогает бытовой датчик угарного газа.</p>
+<h4>Признаки отравления</h4>
+<p>Головная боль, головокружение, тошнота. При этих симптомах нужно сразу покинуть помещение.</p>
+<h4>Первая помощь</h4>
+<ul>
+<li>Вывести или вынести пострадавшего на свежий воздух, проветрить помещение.</li>
+<li>Расстегнуть тесную одежду, уложить пострадавшего.</li>
+<li>Немедленно вызвать скорую помощь.</li>
+</ul>
+<p class="src">Источник: <a href="https://www.gov.kz/org/pavlodar-akkuly/press/news/details/1329896?directionId=_12921&lang=ru" target="_blank" rel="noopener">акимат района Аққулы (gov.kz)</a></p>`
+  },
+  {
+    date: "2026-10-13",
+    img: IMG("photo-1647446732151-5b0cdc252b4d"),
+    title: "Скорая помощь работает по новым правилам",
+    lead: "Бригаду можно отслеживать онлайн, а вызывать через приложения и чат-боты. Сроки прибытия не изменились.",
+    body: `<p>С 13 октября 2026 года действуют изменения в правила оказания скорой медицинской помощи, утверждённые приказом министра здравоохранения от 29 сентября 2026 года.</p>
+<h4>Что изменилось</h4>
+<ul>
+<li>После направления бригады пациенту автоматически сообщают о выезде, движение машины можно отслеживать в реальном времени.</li>
+<li>Скорую можно вызвать по номеру 103, а также через мобильные приложения, мессенджеры и чат-боты, в том числе с передачей геолокации.</li>
+<li>Неотложные вызовы в будни с 08:00 до 20:00 передаются мобильным бригадам поликлиник: одна бригада на 25 тысяч прикреплённого населения.</li>
+<li>Бригады оснащают рациями, видеожетонами и камерами. При угрозе медикам вызов обслуживается в присутствии полиции.</li>
+<li>Если госпитализируют единственного родителя, оставшихся без присмотра детей передают сотрудникам полиции.</li>
+</ul>
+<h4>Сроки прибытия</h4>
+<ul>
+<li>1 категория срочности — до 10 минут;</li>
+<li>2 категория — до 15 минут;</li>
+<li>3 категория — до 30 минут;</li>
+<li>неотложное состояние — до 60 минут.</li>
+</ul>
+<h4>Консультация по телефону</h4>
+<p>До приезда бригады диспетчер подсказывает, что делать при остановке сердца, нарушении дыхания, потере сознания, кровотечении, судорогах, остром коронарном синдроме, инсульте и родах на дому.</p>
+<p>Сроки запуска онлайн-отслеживания в каждом регионе приказ не устанавливает.</p>
+<p class="src">Источники: <a href="https://www.zakon.kz/pravo/6533834-skoruyu-pomoshch-mozhno-budet-otslezhivat-po-geolokatsii-chto-eshche-izmenitsya-v-ee-rabote.html" target="_blank" rel="noopener">Zakon.kz</a>, <a href="https://kz.kursiv.media/2026-10-13/tsse-skoruyu-mozhno-budet-otslezhivat-onlain-chto-menyaetsya-v-kazahstane-s-13-oktyabrya/" target="_blank" rel="noopener">Kursiv.media</a></p>`
+  },
+  {
+    date: "2026-10-12",
+    img: IMG("photo-1624638760852-8ede1666ab07"),
+    title: "Бригады скорой помощи из Казахстана заняли призовые места на международном чемпионате",
+    lead: "Команда Жамбылской области стала первой, Кызылординской — второй среди 22 бригад из трёх стран.",
+    body: `<p>В Беларуси прошёл VI Международный чемпионат бригад скорой медицинской помощи. В нём участвовали 22 команды из Беларуси, России и Казахстана, сообщил Минздрав.</p>
+<h4>Итоги</h4>
+<ul>
+<li>1 место — бригада Жамбылской области;</li>
+<li>2 место — бригада Кызылординской области.</li>
+</ul>
+<p>Судьи оценивали скорость и точность принятия решений, профессиональные знания и слаженность работы команды.</p>
+<p class="src">Источник: <a href="https://kz.kursiv.media/2026-10-12/juju-kazahstanskie-brigady-skoroj-pomoshhi-zanyali-pervye-mesta-na-chempionate/" target="_blank" rel="noopener">Kursiv.media со ссылкой на Минздрав РК</a></p>`
+  },
+  {
+    date: "2026-09-02",
+    img: IMG("photo-1721122305790-ead798a95c2c"),
+    title: "В Усть-Каменогорске из холодного Иртыша спасли молодого человека",
+    lead: "Очевидцы вовремя вызвали помощь, а врачи Центра медицины катастроф оказали первую помощь и помогли пострадавшему согреться.",
+    body: `<p>В Усть-Каменогорске прохожие заметили в Иртыше молодого человека 2005 года рождения и вызвали помощь. Спасатели на лодке достали его из холодной воды и доставили на спасательную станцию.</p>
+<p>Там врачи Центра медицины катастроф оказали ему первую помощь и помогли согреться, после чего пострадавшего передали бригаде скорой помощи для осмотра.</p>
+<h4>Что важно</h4>
+<p>Быстрый звонок очевидцев — первое звено помощи. МЧС напоминает: купаться можно только в оборудованных местах и с соблюдением правил безопасности на воде.</p>
+<p class="src">Источник: <a href="https://24.kz/ru/news/incidents/789403-molodogo-cheloveka-spasli-iz-kholodnogo-irtysha-v-ust-kamenogorske" target="_blank" rel="noopener">24.kz</a></p>`
+  },
+  {
+    date: "2026-08-06",
+    img: IMG("photo-1579684453423-f84349ef60b0"),
+    title: "Детские ожоги: в Алматы прошёл международный мастер-класс хирургов",
+    lead: "Ежегодно в ожоговое отделение Центра детской неотложной помощи обращаются около 2 тысяч детей, больше половины из них госпитализируют.",
+    body: `<p>На базе Центра детской неотложной медицинской помощи Алматы прошёл международный мастер-класс по лечению глубоких ожогов у детей и восстановлению подвижности после травм. В течение недели казахстанские и турецкие хирурги вместе оперировали и разбирали клинические случаи. Турецкая сторона передала центру оборудование для кожной пластики.</p>
+<h4>Цифры</h4>
+<p>По данным заведующего ожоговым отделением, ежегодно в клинику обращаются около 2 тысяч детей с ожогами, более тысячи из них нуждаются в госпитализации.</p>
+<h4>Результат</h4>
+<p>В ходе мастер-класса ребёнку с рубцовыми изменениями провели операцию, после которой восстановилась подвижность стопы.</p>
+<p class="src">Источник: <a href="https://kz.kursiv.media/2026-08-06/juju-tureczkie-hirurgi-pokazali-v-almaty-novye-metody-lecheniya-detskih-ozhogov/" target="_blank" rel="noopener">Kursiv.media со ссылкой на «Хабар»</a></p>`
+  },
+  {
+    date: "2026-07-08",
+    img: IMG("photo-1755550247429-1e4bce9dd031"),
+    title: "Казахстанцев бесплатно учат сердечно-лёгочной реанимации",
+    lead: "Открытый мастер-класс для всех желающих: распознать остановку сердца, вызвать скорую, начать реанимацию и применить дефибриллятор.",
+    body: `<p>Общественный фонд Heart Center Foundation провёл в столице открытый бесплатный мастер-класс по сердечно-лёгочной реанимации в Центре сердца UMC. Участвовать мог любой желающий, медицинское образование не требовалось.</p>
+<h4>Чему учили</h4>
+<ul>
+<li>распознавать остановку кровообращения;</li>
+<li>правильно вызывать скорую помощь;</li>
+<li>оценивать состояние пострадавшего до приезда врачей;</li>
+<li>проводить реанимацию на манекенах;</li>
+<li>пользоваться автоматическим наружным дефибриллятором.</li>
+</ul>
+<h4>Почему это важно</h4>
+<p>По словам специалистов, раннее начало реанимации и применение дефибриллятора в первые две минуты могут обеспечить выживание более чем в 60% случаев. Поэтому базовые навыки полезны не только медикам, но и всем.</p>
+<p class="src">Источник: <a href="https://kz.kursiv.media/2026-07-08/lsbs-kazahstanczev-besplatno-obuchat-serdechno-legochnoi-reanimaczii/" target="_blank" rel="noopener">Kursiv.media</a></p>`
+  },
+  {
+    date: "2026-05-23",
+    img: IMG("photo-1758001969632-c67b15c89f1f"),
+    title: "Лёд на ушиб: учёные проверили привычный совет",
+    lead: "В эксперименте на мышах холод замедлил восстановление тканей. Для людей это пока не доказано.",
+    body: `<p>Исследователи Университета Макгилла (Канада) изучили, как охлаждение влияет на заживление мышечных травм. Эксперимент проводили на мышах: одной группе повреждённые лапы охлаждали ледяной водой, другой — водой комнатной температуры.</p>
+<h4>Результаты</h4>
+<ul>
+<li>У мышей, которых лечили холодом, боль сохранялась более 30 дней, во второй группе — около 15 дней.</li>
+<li>Холод замедлил восстановление тканей.</li>
+<li>Учёные предполагают, что охлаждение нарушает работу нейтрофилов — иммунных клеток, участвующих в заживлении.</li>
+</ul>
+<h4>Что это значит</h4>
+<p>Эффект подтверждён только на животных, сейчас проверяется, проявится ли он у людей. Действующие правила первой помощи не менялись. При сильной боли, отёке или подозрении на перелом обращайтесь к врачу.</p>
+<p class="src">Источник: <a href="https://www.zakon.kz/sovety/6518981-pochemu-nelzya-prikladyvat-led-k-ushiblennomu-mestu--neozhidannoe-otkrytie-uchenykh.html" target="_blank" rel="noopener">Zakon.kz</a></p>`
+  },
+];
+
+const PAGE = 8;
+let shown = PAGE;
+const $ = id => document.getElementById(id);
+const fmt = d => new Date(d + "T00:00:00").toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }).replace(" г.", "");
+const photo = n => `<div class="ph">${n.img ? `<img src="${n.img}" alt="" loading="lazy">` : ""}</div>`;
+
+const icons = () => window.lucide && lucide.createIcons();
+const observer = "IntersectionObserver" in window
+  ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); observer.unobserve(e.target); } }), { threshold: .1 })
+  : null;
+
+function renderNews() {
+  const list = [...NEWS].sort((a, b) => b.date.localeCompare(a.date));
+  const top = list.find(n => n.featured) || list[0];
+  if (top) list.splice(list.indexOf(top), 1), list.unshift(top);
+  $("feed").innerHTML = list.length ? list.slice(0, shown).map((n, i) => i === 0
+    ? `<article class="top-story reveal" data-i="${NEWS.indexOf(n)}">${photo(n)}
+         <span class="date">${fmt(n.date)}</span><h2>${n.title}</h2><p>${n.lead}</p></article>`
+    : `<article class="row reveal" data-i="${NEWS.indexOf(n)}">${photo(n)}
+         <div><span class="date">${fmt(n.date)}</span><h3>${n.title}</h3><p>${n.lead}</p></div></article>`).join("")
+    : `<div class="empty">Новостей пока нет.</div>`;
+  $("moreBtn").style.display = list.length > shown ? "" : "none";
+  $("feed").querySelectorAll(".reveal").forEach(el => observer ? observer.observe(el) : el.classList.add("in"));
+}
+
+function openArticle(i) {
+  const n = NEWS[i];
+  $("art").innerHTML = `${photo(n)}<div class="art-in"><span class="art-pub">Оказание первой доврачебной медицинской помощи · ${fmt(n.date)}</span><h2>${n.title}</h2><div class="art-body">${n.body}</div></div>`;
+  $("modal").showModal();
+  $("modal").scrollTop = 0;
+}
+
+$("feed").addEventListener("click", e => { const a = e.target.closest("[data-i]"); if (a) openArticle(+a.dataset.i); });
+$("moreBtn").addEventListener("click", () => { shown += PAGE; renderNews(); });
+$("modal").addEventListener("click", e => { if (e.target.id === "modal") e.target.close(); });
+$("year").textContent = new Date().getFullYear();
+$("today").textContent = new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).replace(" г.", "");
+
+renderNews(); icons();
+</script>
+</body>
+</html>
